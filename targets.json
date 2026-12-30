@@ -1,0 +1,143 @@
+{
+  "repository": "https://github.com/openai/math",
+  "version": "0364b3e06d1c3b91010358658966a9ae79491f15",
+  "nodes": [
+    {
+      "key": "erh",
+      "title": "Extended Riemann hypothesis",
+      "theorems": [
+        {"module": "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures", "name": "OAI.NumberTheory.ERH.extended_riemann_hypothesis"}
+      ]
+    },
+    {
+      "key": "abc",
+      "title": "abc conjecture",
+      "theorems": [
+        {"module": "OAI.NumberTheory.ABC.Effective.Main", "name": "OAI.NumberTheory.ABC.Effective.explicit_abc_bound"}
+      ]
+    },
+    {
+      "key": "vojta",
+      "title": "Vojta's conjecture",
+      "theorems": [
+        {"module": "OAI.NumberTheory.Vojta.Main", "name": "OAI.NumberTheory.Vojta.truncated_height_inequality"}
+      ]
+    },
+    {
+      "key": "beal",
+      "title": "Beal's conjecture",
+      "theorems": [
+        {"module": "OAI.NumberTheory.Beal.Main", "name": "OAI.NumberTheory.Beal.conjecture"}
+      ]
+    },
+    {
+      "key": "leopoldt",
+      "title": "Leopoldt's conjecture",
+      "theorems": [
+        {"module": "OAI.NumberTheory.Transcendence.PadicLogarithms.AlgebraicIndependence", "name": "OAI.NumberTheory.Transcendence.PadicLogarithms.leopoldt"}
+      ]
+    },
+    {
+      "key": "schanuel",
+      "title": "Schanuel's conjecture",
+      "theorems": [
+        {"module": "OAI.NumberTheory.Transcendence.Schanuel", "name": "OAI.NumberTheory.Transcendence.schanuel"}
+      ]
+    },
+    {
+      "key": "bsd",
+      "title": "Birch and Swinnerton-Dyer rank",
+      "theorems": [
+        {"module": "OAI.NumberTheory.BSD.WeakBSD", "name": "WeierstrassCurve.Affine.Rat.weakBSD"}
+      ]
+    },
+    {
+      "key": "height",
+      "title": "Spectral height inequality",
+      "theorems": [
+        {"module": "OAI.NumberTheory.Beal.SpectralBound.Inequality", "name": "OAI.NumberTheory.Beal.Spectral.inequality"}
+      ]
+    },
+    {
+      "key": "all",
+      "title": "Adelic comparison, all number fields at once",
+      "theorems": [
+        {"module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Global", "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf"}
+      ]
+    },
+    {
+      "key": "one",
+      "title": "Adelic comparison, one number field",
+      "theorems": [
+        {"module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Global", "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula"},
+        {"module": "OAI.NumberTheory.ABC.HeightPrice.Close", "name": "OAI.NumberTheory.ABC.HeightPrice.exists_price"}
+      ]
+    },
+    {
+      "key": "every",
+      "title": "Adelic comparison, every dimension",
+      "theorems": [
+        {"module": "OAI.NumberTheory.HeckeWeil.T.Arithmetic", "name": "OAI.NumberTheory.HeckeWeil.T.arithmetic"},
+        {"module": "OAI.NumberTheory.HeckeWeil.T.Arithmetic", "name": "OAI.NumberTheory.HeckeWeil.T.extended"}
+      ]
+    },
+    {
+      "key": "flats",
+      "title": "Modular spectral flats, every dimension",
+      "theorems": [
+        {"module": "OAI.NumberTheory.HeckeWeil.Flats.Proof", "name": "OAI.NumberTheory.HeckeWeil.Flats.api"}
+      ]
+    },
+    {
+      "key": "two",
+      "title": "Two-error bound, two or three points",
+      "theorems": [
+        {"module": "OAI.NumberTheory.Transcendence.Tensor.Robust.Final", "name": "OAI.NumberTheory.Transcendence.Tensor.RobustPrice.assemblyStep"},
+        {"module": "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems", "name": "OAI.NumberTheory.Transcendence.Tensor.RobustPrice.assembled"}
+      ]
+    },
+    {
+      "key": "curv",
+      "title": "Nonpositive curvature, finitely many points",
+      "theorems": [
+        {"module": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison", "name": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.cat"}
+      ]
+    },
+    {
+      "key": "cross",
+      "title": "Crossing decomposition, every field",
+      "theorems": [
+        {"module": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing", "name": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.shifted"},
+        {"module": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs", "name": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.WireLaws.crossing"}
+      ]
+    }
+  ],
+  "lines": [
+    ["beal", "height"],
+    ["height", "all"],
+    ["erh", "all"],
+    ["all", "one"],
+    ["abc", "one"],
+    ["vojta", "one"],
+    ["one", "two"],
+    ["schanuel", "two"],
+    ["leopoldt", "two"],
+    ["bsd", "every"],
+    ["every", "flats"],
+    ["flats", "two"],
+    ["two", "curv"],
+    ["curv", "cross"]
+  ],
+  "joints": [
+    {
+      "from": {"module": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison", "name": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.cat"},
+      "to": {"module": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs", "name": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.WireLaws.crossing"},
+      "says": "the curvature theorem uses the crossing law of a price"
+    },
+    {
+      "from": {"module": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing", "name": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.PriceGeometry.assemblyStep"},
+      "to": {"module": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing", "name": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.shifted"},
+      "says": "the crossing law of a price is proved from the crossing decomposition"
+    }
+  ]
+}
