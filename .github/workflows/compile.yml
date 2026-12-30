@@ -1,0 +1,102 @@
+name: Compile the tensor theorems
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compile
+  cancel-in-progress: true
+
+env:
+  THEOREMS: height all one every flats two curv cross
+  RESULTS: erh abc vojta beal leopoldt
+
+jobs:
+  theorems:
+    name: the eight tensor theorems
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prepare the machine
+        run: bash prepare.sh
+      - name: Count the files
+        run: python3 files.py $THEOREMS
+      - name: Compile
+        run: lake build $(python3 files.py --targets $THEOREMS)
+      - name: Which theorem uses which
+        continue-on-error: true # a difference is reported here and decides in the last job
+        run: bash ask.sh theorems $THEOREMS
+      - name: Pack the compiled files
+        if: always()
+        run: bash compiled.sh pack theorems
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: compiled-theorems
+          path: compiled-theorems.tar.zst
+          compression-level: 0
+
+  results:
+    name: ${{ matrix.key }}
+    needs: theorems
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        key: [erh, abc, vojta, beal, leopoldt]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prepare the machine
+        run: bash prepare.sh
+      - uses: actions/download-artifact@v8
+        with:
+          name: compiled-theorems
+      - name: Unpack the theorems
+        run: bash compiled.sh unpack
+      - name: Count the files
+        run: python3 files.py ${{ matrix.key }}
+      - name: Compile
+        run: lake build $(python3 files.py --targets ${{ matrix.key }})
+      - name: Which theorem this proof uses
+        continue-on-error: true
+        run: bash ask.sh ${{ matrix.key }} ${{ matrix.key }} $THEOREMS
+      - name: Pack the compiled files
+        if: always()
+        run: bash compiled.sh pack ${{ matrix.key }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: compiled-${{ matrix.key }}
+          path: compiled-${{ matrix.key }}.tar.zst
+          compression-level: 0
+
+  together:
+    name: all of them together
+    needs: results
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prepare the machine
+        run: bash prepare.sh
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: compiled-*
+          merge-multiple: true
+      - name: Unpack everything
+        run: bash compiled.sh unpack
+      - name: Which proof uses which theorem
+        run: bash ask.sh together $RESULTS $THEOREMS
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: answer
+          path: out
