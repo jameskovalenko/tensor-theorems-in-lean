@@ -1,6 +1,6 @@
 # OpenAI's own build file asks for 59 packages, because the library covers many subjects. The tensor theorems need Mathlib
 # only, so this one names Mathlib alone, at the version of OpenAI's lake-manifest.json. The files of the library are used
-# as they are, with the option that OpenAI's build file sets for them.
+# as they are, with the options that OpenAI's build file sets for them.
 name = "TensorTheorems"
 fixedToolchain = true
 defaultTargets = []
@@ -17,3 +17,9 @@ rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 name = "OAI"
 srcDir = "openai-math/lean"
 roots = ["OAI"]
+
+# The folder with the second versions has one more option. For a file in both libraries Lake takes the later one.
+[[lean_lib]]
+name = "OAI.NumberTheory.BirchSwinnertonDyer"
+srcDir = "openai-math/lean"
+leanOptions = { backward.isDefEq.respectTransparency = false }
