@@ -1,0 +1,43 @@
+name: Compile the second versions
+
+# The proof of the full Birch and Swinnerton-Dyer conjecture has its own versions of five tensor theorems. They are listed in
+# second.json and compiled here. The proof itself needs 12,858 files and is not compiled.
+
+on:
+  push:
+    branches: [main]
+    paths: ["second.json", ".github/workflows/second.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: second
+  cancel-in-progress: true
+
+env:
+  TARGETS: second.json
+
+jobs:
+  second:
+    name: the second versions of five tensor theorems
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prepare the machine
+        run: bash prepare.sh
+      - name: Count the files
+        run: python3 files.py adelic flats curv cross width
+      - name: Compile
+        run: lake build $(python3 files.py --targets adelic flats curv cross width)
+      - name: Which theorem uses which
+        run: bash ask.sh second adelic flats curv cross
+      - name: The axioms of the formula for the mean width
+        run: bash ask.sh width width
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: answer-second
+          path: out
