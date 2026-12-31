@@ -6,7 +6,7 @@ This is an independent project and has no connection to OpenAI. The repository h
 
 ## Result
 
-On 31 December 2026 all files compiled. The five proofs and the eight theorems rest only on Lean's three standard axioms, and Lean finds twelve uses between them, the same twelve that the graph shows. The full text is in [`answers/first.md`](answers/first.md).
+On 31 December 2026 all files compiled, and every proof rests only on Lean's three standard axioms. Between the five proofs and the eight theorems Lean finds twelve uses, and between the second versions three. They are the same that the graph shows. The full answers are in [`answers/first.md`](answers/first.md) and [`answers/second.md`](answers/second.md).
 
 ## What is compiled
 
@@ -35,4 +35,4 @@ lake build $(python3 files.py --targets cross)
 bash ask.sh cross cross
 ```
 
-This compiles the crossing decomposition, 14 files of the library. The other names are the keys in `targets.json`.
+This compiles the crossing decomposition, 14 files of the library. The other names are the keys in `targets.json`. After `export TARGETS=second.json` the same commands work for the second versions.
