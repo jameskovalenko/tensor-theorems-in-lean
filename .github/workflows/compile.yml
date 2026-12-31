@@ -3,7 +3,7 @@ name: Compile the tensor theorems
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md"]
+    paths-ignore: ["**.md", "second.json", ".github/workflows/second.yml"]
   workflow_dispatch:
 
 permissions:
