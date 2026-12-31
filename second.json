@@ -1,0 +1,48 @@
+{
+  "repository": "https://github.com/openai/math",
+  "version": "0364b3e06d1c3b91010358658966a9ae79491f15",
+  "nodes": [
+    {
+      "key": "adelic",
+      "title": "Adelic comparison, finite places of one number field",
+      "theorems": [
+        {"module": "OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Supply", "name": "OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.exists_supply"}
+      ]
+    },
+    {
+      "key": "flats",
+      "title": "Modular spectral flats, every dimension and two errors",
+      "theorems": [
+        {"module": "OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.DimFinal", "name": "OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.final_hasFlat"}
+      ]
+    },
+    {
+      "key": "curv",
+      "title": "Nonpositive curvature, every modular spectral space",
+      "theorems": [
+        {"module": "OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.BridgeAPI", "name": "OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Allowed.realize"},
+        {"module": "OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.GeomImpl", "name": "OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.GeomImpl.realize"}
+      ]
+    },
+    {
+      "key": "cross",
+      "title": "Crossing decomposition, integer entries",
+      "theorems": [
+        {"module": "OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.CrossingAPI", "name": "OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.eventually_crosses"}
+      ]
+    },
+    {
+      "key": "width",
+      "title": "Mean width of a shared label, every dimension",
+      "theorems": [
+        {"module": "OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.TF.Rigidity", "name": "OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.TF.width_eq"}
+      ]
+    }
+  ],
+  "lines": [
+    ["adelic", "flats"],
+    ["flats", "curv"],
+    ["curv", "cross"]
+  ],
+  "joints": []
+}
