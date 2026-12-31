@@ -2,8 +2,9 @@
 
     python3 files.py KEY ...            counts them and stops when one of them needs a package other than Mathlib
     python3 files.py --targets KEY ...  prints what "lake build" has to build
+    python3 files.py --missing          prints the folders with files that are needed and not there
 
-KEY is a key of targets.json. The files are those of openai-math/, which fetch.sh brings."""
+KEY is a key of targets.json, or of the file that TARGETS names. The files are those of openai-math/, which fetch.sh brings."""
 import json, os, re, sys
 
 ROOT = os.path.join(os.environ.get('LIBRARY', 'openai-math/lean'), '')
@@ -15,7 +16,7 @@ def path(module):
     return ROOT + module.replace('.', '/') + '.lean'
 
 
-def needed(start):
+def needed(start, missing=None):
     """The start modules and everything they import from the library, and the names of the other packages."""
     seen, stack, outside, lines = set(), list(start), {}, 0
     while stack:
@@ -23,6 +24,9 @@ def needed(start):
         if m in seen:
             continue
         seen.add(m)
+        if missing is not None and not os.path.exists(path(m)):
+            missing.add(m)
+            continue
         with open(path(m), encoding='utf-8') as f:
             text = f.read()
         lines += text.count('\n')
@@ -36,9 +40,14 @@ def needed(start):
 
 
 if __name__ == '__main__':
-    keys = [a for a in sys.argv[1:] if a != '--targets']
-    with open('targets.json', encoding='utf-8') as f:
+    keys = [a for a in sys.argv[1:] if not a.startswith('--')]
+    with open(os.environ.get('TARGETS', 'targets.json'), encoding='utf-8') as f:
         nodes = {n['key']: n for n in json.load(f)['nodes']}
+    if '--missing' in sys.argv:
+        missing = set()
+        needed([t['module'] for n in nodes.values() for t in n['theorems']], missing)
+        print(' '.join(sorted({'lean/' + os.path.dirname(m.replace('.', '/')) for m in missing})))
+        sys.exit()
     unknown = [k for k in keys if k not in nodes]
     if unknown or not keys:
         sys.exit('keys: ' + ' '.join(nodes))

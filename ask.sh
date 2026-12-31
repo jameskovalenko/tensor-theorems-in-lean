@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 name=$1
 shift
 mkdir -p out
-lake env lean --run Uses.lean targets.json "out/$name.json" "$@" 2>&1 | tee "out/$name.txt"
+lake env lean --run Uses.lean "${TARGETS:-targets.json}" "out/$name.json" "$@" 2>&1 | tee "out/$name.txt"
 status=${PIPESTATUS[0]}
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   { echo '```'; cat "out/$name.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
