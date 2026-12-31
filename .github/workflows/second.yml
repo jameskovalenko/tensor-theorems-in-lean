@@ -6,7 +6,7 @@ name: Compile the second versions
 on:
   push:
     branches: [main]
-    paths: ["second.json", ".github/workflows/second.yml"]
+    paths: ["second.json", "lakefile.toml", ".github/workflows/second.yml"]
   workflow_dispatch:
 
 permissions:
